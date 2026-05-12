@@ -94,4 +94,32 @@ public class ElderService {
                 .map(ElderResponseDto::new)
                 .collect(Collectors.toList());
     }
+
+    // FCM 토큰 등록/갱신
+    @Transactional
+    public void updateFcmToken(Long id, String token) {
+        Elder elder = elderRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("어르신을 찾을 수 없습니다. ID: " + id));
+        elder.setFcmToken(token);
+        elderRepository.save(elder);
+    }
+
+    // FCM 토큰 조회
+    public String getFcmToken(Long id) {
+        Elder elder = elderRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("어르신을 찾을 수 없습니다. ID: " + id));
+        if (elder.getFcmToken() == null || elder.getFcmToken().isBlank()) {
+            throw new ResourceNotFoundException("FCM 토큰이 등록되지 않은 어르신입니다. ID: " + id);
+        }
+        return elder.getFcmToken();
+    }
+
+    // 전체 FCM 토큰 목록 조회
+    public List<String> getAllFcmTokens() {
+        return elderRepository.findAll()
+                .stream()
+                .map(Elder::getFcmToken)
+                .filter(token -> token != null && !token.isBlank())
+                .collect(Collectors.toList());
+    }
 }

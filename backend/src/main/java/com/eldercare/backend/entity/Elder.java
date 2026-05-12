@@ -34,6 +34,9 @@ public class Elder extends BaseEntity {
     @Column(length = 500)
     private String notes;
 
+    @Column(length = 256)
+    private String fcmToken;
+
     // 기본 생성자
     public Elder() {
     }
@@ -105,6 +108,14 @@ public class Elder extends BaseEntity {
 
     public void setNotes(String notes) {
         this.notes = notes;
+    }
+
+    public String getFcmToken() {
+        return fcmToken;
+    }
+
+    public void setFcmToken(String fcmToken) {
+        this.fcmToken = fcmToken;
     }
 
     // 건강 상태 Enum

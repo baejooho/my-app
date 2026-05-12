@@ -10,4 +10,6 @@
     <content src="index.html" />
     <allow-intent href="http://*/*" />
     <allow-intent href="https://*/*" />
+    <preference name="android-compileSdkVersion" value="36" />
+    <plugin name="cordova-plugin-fcm-with-dependecy-updated" />
 </widget>

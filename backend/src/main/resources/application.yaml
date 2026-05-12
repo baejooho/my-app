@@ -23,6 +23,9 @@ spring:
         use_sql_comments: true
     open-in-view: false
 
+firebase:
+  service-account-path: firebase-service-account.json
+
 logging:
   level:
     org.hibernate.SQL: DEBUG
